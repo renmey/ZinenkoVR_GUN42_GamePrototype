@@ -1,5 +1,6 @@
 ﻿using GamePrototype.Items.EconomicItems;
-using GamePrototype.Items.EquipItems;
+using GamePrototype.Items.EquipItems.Armours;
+using GamePrototype.Items.EquipItems.Weapons;
 using GamePrototype.Units;
 
 namespace GamePrototype.Utils
@@ -11,7 +12,10 @@ namespace GamePrototype.Utils
             var player = new Player(name, 30, 30, 6);
             player.AddItemToInventory(new Weapon(10, 15, "Sword"));
             player.AddItemToInventory(new Armour(10, 15, "Armour"));
+            player.AddItemToInventory(new RangeWeapon(7, 10, "Bow"));
+            player.AddItemToInventory(new Helmet(2, 5, "Helmet"));
             player.AddItemToInventory(new HealthPotion("Potion"));
+            player.AddItemToInventory(new Grindstone("Grindstone"));
             return player;
         }
 

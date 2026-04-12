@@ -2,6 +2,9 @@
 using GamePrototype.Dungeon;
 using GamePrototype.Units;
 using GamePrototype.Utils;
+using GamePrototype.Utils.EasyMode;
+using GamePrototype.Utils.Factorys;
+using GamePrototype.Utils.HardMode;
 
 namespace GamePrototype.Game
 {
@@ -14,6 +17,8 @@ namespace GamePrototype.Game
         public void StartGame() 
         {
             Initialize();
+            
+
             Console.WriteLine("Entering the dungeon");
             StartGameLoop();
         }
@@ -22,10 +27,46 @@ namespace GamePrototype.Game
 
         private void Initialize()
         {
+
+
+
             Console.WriteLine("Welcome, player!");
-            _dungeon = DungeonBuilder.BuildDungeon();
+
+            Console.WriteLine("Choose difficulty :  easy or hard");
+            var input = Console.ReadLine();
+
+            DifficultLevel difficult;
+
+            if (input == "hard")
+            {
+                difficult = DifficultLevel.Hard;
+            }
+            else
+            {
+                difficult = DifficultLevel.Easy;
+            }
+
+
+            UnitFactory unitFactory;  // в зависимости от сложности присвоим переменным экземпляры наследующих классов
+            DungeonFactory dungeonFactory;
+
+            if (difficult == DifficultLevel.Hard) 
+            {
+                unitFactory = new HardUnitFactory();
+                dungeonFactory = new HardDungeonFactory();
+
+            }
+            else
+            {
+                unitFactory = new EasyUnitFactory();
+                dungeonFactory = new EasyDungeonFactory();
+            }
+
+
+
+            _dungeon = dungeonFactory.BuildDungeon();
             Console.WriteLine("Enter your name");
-            _player = UnitFactoryDemo.CreatePlayer(Console.ReadLine());
+            _player = unitFactory.CreatePlayer(Console.ReadLine());
             Console.WriteLine($"Hello {_player.Name}");
         }
 

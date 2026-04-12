@@ -28,7 +28,7 @@ namespace GamePrototype.Units
             Inventory = new Inventory(INVENTORY_SIZE);
         }
 
-        public void ApplyDamage(uint damage)
+        public virtual void ApplyDamage(uint damage)
         {
             var damageApplied = CalculateAppliedDamage(damage);
             if (_health < damageApplied || (_health - damageApplied) <= 0) 
@@ -48,6 +48,8 @@ namespace GamePrototype.Units
         protected virtual void DamageReceiveHandler() { }
         
         public abstract uint GetUnitDamage();
+
+
 
         public abstract void HandleCombatComplete();
 
